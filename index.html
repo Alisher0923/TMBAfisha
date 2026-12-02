@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТМБ Афиша — стикер-бук событий</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carbon:#000000;--paper:#ffffff;--sky:#dceeff;--concrete:#cccccc;--mist:#e9e9e9;
+  --blue:#4da2ff;--mint:#55db9c;--lavender:#e9ccff;--ember:#fb4903;--sun:#ffd731;--violet:#5c4ade;
+  --font-display:'Antonio','Druk',sans-serif;--font-body:'Inter',system-ui,sans-serif;
+  --r-card:20px;--r-card-lg:40px;--r-pill:1600px;--max:1440px;--gap:48px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:var(--font-body);font-weight:500;background:var(--paper);color:var(--carbon);
+  font-size:15px;line-height:1.39;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* ===== МАРКИЗА ===== */
+.marquee{
+  background:var(--carbon);color:var(--paper);overflow:hidden;white-space:nowrap;padding:8px 0;
+  font-family:var(--font-body);font-weight:700;font-size:12px;letter-spacing:0.032em;
+  text-transform:uppercase;border-bottom:1px solid var(--carbon);
+}
+.marquee span{display:inline-block;animation:scroll 22s linear infinite;}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ===== ХЕДЕР ===== */
+header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--carbon);}
+.nav{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:0.01em;text-decoration:none;color:var(--carbon);}
+.logo-mark{width:36px;height:36px;border:1px solid var(--carbon);border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:18px;transition:transform .3s ease;}
+.logo:hover .logo-mark{transform:rotate(360deg);}
+.nav-links{display:flex;gap:6px;}
+.nav-links a{
+  border:1px solid var(--carbon);border-radius:var(--r-pill);background:var(--paper);color:var(--carbon);
+  padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:0.032em;text-transform:uppercase;
+  text-decoration:none;transition:background .18s ease,transform .18s ease;
+}
+.nav-links a:hover{background:var(--sun);transform:translateY(-2px);}
+.cta-top{
+  border:1px solid var(--carbon);background:var(--carbon);color:var(--paper);border-radius:var(--r-pill);
+  padding:10px 16px;font-size:13px;font-weight:700;letter-spacing:0.032em;text-decoration:none;
+  white-space:nowrap;transition:transform .18s ease;cursor:pointer;font-family:var(--font-body);
+}
+.cta-top:hover{transform:translateY(-2px);}
+.fav-count{
+  display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;
+  background:var(--ember);color:var(--paper);border-radius:var(--r-pill);font-size:11px;border:1px solid var(--carbon);
+}
+
+/* ===== ГЕРОЙ ===== */
+.hero{background:var(--sky);position:relative;overflow:hidden;padding:56px 24px 80px;border-bottom:1px solid var(--carbon);}
+.hero-inner{max-width:var(--max);margin:0 auto;position:relative;z-index:2;}
+.hero-display{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(72px,18vw,260px);
+  line-height:0.78;letter-spacing:-0.01em;text-transform:uppercase;
+}
+.hero-display .line2{color:var(--paper);-webkit-text-stroke:2px var(--carbon);}
+.hero-tag{margin-top:24px;max-width:560px;font-size:20px;font-weight:500;letter-spacing:-0.01em;color:var(--carbon);}
+.hero-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}
+.btn{
+  border:1px solid var(--carbon);border-radius:var(--r-pill);padding:12px 20px;
+  font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:0.03em;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  transition:transform .18s ease,background .18s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-fill{background:var(--carbon);color:var(--paper);}
+.btn-ghost{background:var(--paper);color:var(--carbon);}
+
+.ribbon{
+  position:absolute;right:-120px;top:40px;width:520px;height:180px;
+  background:radial-gradient(circle at 30% 30%,#8ec6ff 0%,var(--blue) 45%,#2f7fd6 100%);
+  border:1px solid var(--carbon);border-radius:120px;transform:rotate(-18deg);z-index:1;opacity:.95;
+  will-change:transform;transition:transform .1s linear;
+}
+.ribbon::after{
+  content:"";position:absolute;inset:18px 40px;border-radius:90px;
+  background:radial-gradient(circle at 40% 25%,rgba(255,255,255,.75),transparent 60%);
+}
+
+.sticker{
+  position:absolute;border:1px solid var(--carbon);border-radius:20px;display:grid;place-items:center;
+  font-size:26px;z-index:3;cursor:grab;user-select:none;touch-action:none;
+  transition:box-shadow .2s ease;will-change:transform;
+}
+.sticker:active{cursor:grabbing;}
+.sticker.dragging{transition:none;z-index:10;}
+.st-1{width:68px;height:68px;background:var(--ember);top:20px;right:32%;}
+.st-2{width:56px;height:56px;background:var(--sun);top:120px;right:8%;border-radius:16px;}
+.st-3{width:60px;height:60px;background:var(--mint);bottom:20px;left:6%;}
+.st-4{width:52px;height:52px;background:var(--violet);bottom:60px;right:22%;border-radius:16px;}
+
+/* ===== СЕКЦИИ ===== */
+section.band{padding:64px 24px;border-bottom:1px solid var(--carbon);}
+.band-inner{max-width:var(--max);margin:0 auto;}
+.band-white{background:var(--paper);}
+.band-gray{background:var(--concrete);}
+.band-sky{background:var(--sky);}
+
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px;}
+.section-title{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(40px,7vw,96px);
+  line-height:0.82;text-transform:uppercase;letter-spacing:-0.01em;
+}
+.section-sub{font-size:15px;font-weight:500;color:var(--carbon);max-width:320px;}
+
+/* ===== ФИЛЬТРЫ ===== */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;align-items:center;
+  padding:16px;border:1px solid var(--carbon);border-radius:var(--r-card);background:var(--paper);
+}
+.search-wrap{position:relative;flex:1 1 220px;min-width:180px;}
+.search-wrap input{
+  width:100%;border:1px solid var(--carbon);border-radius:var(--r-pill);padding:10px 16px 10px 40px;
+  font-family:var(--font-body);font-size:14px;font-weight:500;background:var(--paper);color:var(--carbon);outline:none;
+  transition:background .18s ease;
+}
+.search-wrap input:focus{background:var(--sky);}
+.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;}
+.filter-pill{
+  border:1px solid var(--carbon);border-radius:var(--r-pill);padding:9px 16px;
+  font-family:var(--font-body);font-weight:700;font-size:12px;letter-spacing:0.032em;text-transform:uppercase;
+  background:var(--paper);color:var(--carbon);cursor:pointer;transition:background .18s ease,transform .18s ease;
+  white-space:nowrap;
+}
+.filter-pill:hover{transform:translateY(-2px);}
+.filter-pill.active{background:var(--carbon);color:var(--paper);}
+.filter-pill[data-cat="Концерт"].active{background:var(--blue);color:var(--carbon);}
+.filter-pill[data-cat="Фестиваль"].active{background:var(--mint);color:var(--carbon);}
+.filter-pill[data-cat="Встреча"].active{background:var(--lavender);color:var(--carbon);}
+
+/* ===== СОБЫТИЯ ===== */
+.events{display:grid;grid-template-columns:1fr;gap:24px;}
+@media(min-width:720px){.events{grid-template-columns:1fr 1fr;}}
+@media(min-width:1080px){.events{grid-template-columns:repeat(3,1fr);}}
+
+.card{
+  background:var(--paper);border:1px solid var(--carbon);border-radius:var(--r-card-lg);padding:24px;
+  display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,border-color .2s ease;
+  position:relative;opacity:1;transform:translateY(0);
+}
+.card:hover{transform:translateY(-4px);}
+.card.hidden{display:none;}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.date-pill{
+  border:1px solid var(--carbon);border-radius:var(--r-pill);padding:6px 12px;font-size:12px;
+  font-weight:700;letter-spacing:0.032em;text-transform:uppercase;background:var(--sun);
+}
+.tag-pill{
+  border:1px solid var(--carbon);border-radius:var(--r-pill);padding:6px 12px;font-size:11px;
+  font-weight:700;letter-spacing:0.032em;text-transform:uppercase;background:var(--lavender);
+}
+.card-title{
+  font-family:var(--font-display);font-weight:800;font-size:34px;line-height:0.9;
+  letter-spacing:-0.01em;text-transform:uppercase;
+}
+.card-meta{font-size:13px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;color:var(--carbon);}
+.card-desc{font-size:14px;font-weight:500;color:var(--carbon);flex-grow:1;}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.card-actions .btn{padding:10px 14px;font-size:11px;}
+
+.fav-btn{
+  position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--carbon);background:var(--paper);cursor:pointer;display:grid;place-items:center;
+  transition:transform .18s ease,background .18s ease;z-index:5;
+}
+.fav-btn:hover{transform:scale(1.12);}
+.fav-btn.active{background:var(--ember);}
+.fav-btn.active svg{fill:var(--paper);stroke:var(--paper);}
+.fav-btn svg{width:18px;height:18px;fill:none;stroke:var(--carbon);stroke-width:2;}
+
+.card.c-blue{background:var(--blue);}
+.card.c-mint{background:var(--mint);}
+.card.c-lav{background:var(--lavender);}
+.card.c-ember{background:var(--ember);}
+.card.c-ember .card-title,.card.c-ember .card-desc,.card.c-ember .card-meta{color:var(--paper);}
+.card.c-blue .card-title{color:var(--paper);}
+.card.c-ember .fav-btn,.card.c-blue .fav-btn{background:var(--paper);}
+
+/* ===== ПОДПИСКА ===== */
+.signup{
+  background:var(--violet);border:1px solid var(--carbon);border-radius:var(--r-card-lg);padding:48px 32px;
+  display:grid;grid-template-columns:1fr;gap:24px;align-items:center;
+}
+@media(min-width:800px){.signup{grid-template-columns:1.2fr 1fr;}}
+.signup h2{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(36px,6vw,72px);
+  line-height:0.85;text-transform:uppercase;color:var(--paper);letter-spacing:-0.01em;
+}
+.signup p{color:var(--paper);font-size:15px;margin-top:12px;}
+.signup-form{display:flex;flex-direction:column;gap:12px;}
+.signup-form input{
+  border:1px solid var(--carbon);border-radius:var(--r-pill);padding:14px 18px;
+  font-family:var(--font-body);font-size:14px;font-weight:500;background:var(--paper);color:var(--carbon);outline:none;
+  transition:background .18s ease;
+}
+.signup-form input:focus{background:var(--sky);}
+.signup-form .btn-fill{background:var(--paper);color:var(--carbon);}
+.sub-count{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:0.032em;text-transform:uppercase;color:var(--paper);}
+
+/* ===== ИГРА ===== */
+.game-box{
+  border:1px solid var(--carbon);border-radius:var(--r-card-lg);padding:40px 32px;
+  background:var(--paper);text-align:center;max-width:720px;margin:0 auto;
+}
+.game-emoji-big{font-size:80px;line-height:1;margin-bottom:16px;}
+.game-title{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,56px);
+  line-height:0.9;text-transform:uppercase;margin-bottom:12px;
+}
+.game-desc{font-size:15px;font-weight:500;color:var(--carbon);max-width:420px;margin:0 auto 24px;}
+.game-emoji{font-size:72px;line-height:1;margin-bottom:16px;animation:bounce 1.5s ease infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.game-q-title{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(24px,4vw,40px);
+  line-height:0.95;text-transform:uppercase;margin-bottom:24px;
+}
+.game-options{display:grid;grid-template-columns:1fr;gap:10px;max-width:480px;margin:0 auto;}
+@media(min-width:560px){.game-options{grid-template-columns:1fr 1fr;}}
+.game-opt{
+  border:1px solid var(--carbon);border-radius:var(--r-pill);padding:14px 18px;
+  font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:0.03em;
+  text-transform:uppercase;background:var(--paper);color:var(--carbon);cursor:pointer;
+  transition:transform .18s ease,background .18s ease;text-align:center;
+}
+.game-opt:hover{transform:translateY(-2px);background:var(--sun);}
+.game-opt.correct{background:var(--mint);border-color:var(--carbon);animation:popCorrect .4s ease;}
+.game-opt.wrong{background:var(--ember);color:var(--paper);animation:shake .4s ease;}
+.game-opt:disabled{cursor:default;opacity:.6;}
+.game-opt:disabled:hover{transform:none;background:var(--paper);}
+.game-opt.correct:disabled,.game-opt.wrong:disabled{opacity:1;}
+@keyframes popCorrect{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.game-progress{
+  height:10px;background:var(--mist);border:1px solid var(--carbon);border-radius:var(--r-pill);
+  overflow:hidden;margin-bottom:16px;
+}
+.game-progress-bar{
+  height:100%;background:var(--carbon);border-radius:var(--r-pill);
+  transition:width .4s cubic-bezier(.34,1.56,.64,1);width:0%;
+}
+.game-counter{
+  font-size:12px;font-weight:700;letter-spacing:0.032em;text-transform:uppercase;
+  margin-bottom:24px;color:var(--carbon);
+}
+.game-score{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(48px,10vw,96px);
+  line-height:0.9;color:var(--carbon);margin:16px 0 24px;
+}
+
+/* ===== КОЛЕСО УДАЧИ ===== */
+.wheel-wrap{
+  display:grid;grid-template-columns:1fr;gap:40px;align-items:center;
+  max-width:900px;margin:0 auto;
+}
+@media(min-width:800px){.wheel-wrap{grid-template-columns:1fr 1fr;}}
+
+.wheel-stage{position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:1;}
+.wheel-pointer{
+  position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+  font-size:32px;color:var(--carbon);z-index:10;line-height:1;
+}
+.wheel{
+  position:relative;width:100%;height:100%;border-radius:50%;
+  border:2px solid var(--carbon);overflow:hidden;
+  background:var(--paper);transition:transform 4s cubic-bezier(.17,.67,.16,1);
+  will-change:transform;
+}
+.wheel-sector{
+  position:absolute;top:0;left:50%;width:50%;height:50%;
+  transform-origin:0% 100%;
+  transform:rotate(calc(var(--i) * 60deg)) skewY(-30deg);
+  background:var(--color);
+  border:1px solid var(--carbon);
+  font-size:0;
+}
+.wheel-sector::after{
+  content:attr(data-emoji);
+  position:absolute;
+  top:50%;left:50%;
+  font-size:32px;
+  transform:skewY(30deg) rotate(calc(var(--i) * -60deg)) translate(-40%, -30%);
+  z-index:2;
+}
+.wheel-sector:nth-child(1)::after{content:"🎸";}
+.wheel-sector:nth-child(2)::after{content:"🎪";}
+.wheel-sector:nth-child(3)::after{content:"✍️";}
+.wheel-sector:nth-child(4)::after{content:"🎤";}
+.wheel-sector:nth-child(5)::after{content:"📚";}
+.wheel-sector:nth-child(6)::after{content:"🎁";}
+
+.wheel-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:22%;height:22%;border-radius:50%;
+  background:var(--carbon);color:var(--paper);
+  border:2px solid var(--carbon);
+  display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:800;font-size:clamp(14px,3vw,20px);
+  z-index:5;letter-spacing:0.02em;
+}
+
+.wheel-panel{text-align:center;}
+@media(min-width:800px){.wheel-panel{text-align:left;}}
+.wheel-status{
+  margin-top:16px;font-size:13px;font-weight:700;letter-spacing:0.032em;
+  text-transform:uppercase;color:var(--carbon);
+}
+.wheel-prize{
+  margin-top:20px;border:1px solid var(--carbon);border-radius:var(--r-card);
+  padding:20px;background:var(--sky);animation:popIn .4s ease;
+}
+.wheel-prize-emoji{font-size:48px;line-height:1;margin-bottom:8px;}
+.wheel-prize-text{
+  font-family:var(--font-display);font-weight:800;font-size:24px;
+  line-height:1.1;text-transform:uppercase;margin-bottom:16px;
+}
+#spinBtn.spinning{opacity:.6;pointer-events:none;}
+
+/* ===== ОТЗЫВЫ ===== */
+.reviews{display:grid;grid-template-columns:1fr;gap:24px;}
+@media(min-width:760px){.reviews{grid-template-columns:1fr 1fr;}}
+.review{border:1px solid var(--carbon);border-radius:var(--r-card);padding:24px;background:var(--paper);}
+.review:nth-child(1){background:var(--mint);}
+.review:nth-child(2){background:var(--sky);}
+.review-text{font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-0.01em;margin-bottom:14px;}
+.review-author{font-size:12px;font-weight:700;letter-spacing:0.032em;text-transform:uppercase;}
+
+/* ===== ФУТЕР ===== */
+footer{
+  background:var(--carbon);color:var(--paper);padding:40px 24px;text-align:center;
+  font-size:12px;font-weight:700;letter-spacing:0.032em;text-transform:uppercase;
+}
+
+/* ===== МОДАЛКА ===== */
+.overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;
+  align-items:center;justify-content:center;padding:24px;
+}
+.overlay.active{display:flex;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal{
+  background:var(--paper);border:1px solid var(--carbon);border-radius:var(--r-card-lg);padding:32px;
+  max-width:420px;width:100%;text-align:center;animation:popIn .3s ease;
+}
+@keyframes popIn{from{transform:scale(.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal h3{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:0.9;text-transform:uppercase;margin-bottom:12px;}
+.modal p{margin-bottom:20px;font-size:14px;}
+
+/* ===== ТОСТ ===== */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
+  background:var(--carbon);color:var(--paper);border:1px solid var(--carbon);border-radius:var(--r-pill);
+  padding:14px 24px;font-size:13px;font-weight:700;letter-spacing:0.02em;z-index:200;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:none;white-space:nowrap;max-width:90vw;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ===== КНОПКА НАВЕРХ ===== */
+.to-top{
+  position:fixed;bottom:24px;right:24px;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--carbon);background:var(--sun);cursor:pointer;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:opacity .3s ease,transform .2s ease;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-4px);}
+.to-top svg{width:20px;height:20px;stroke:var(--carbon);stroke-width:2.5;fill:none;}
+
+/* ===== КОНФЕТТИ ===== */
+.confetti{
+  position:fixed;width:12px;height:12px;border:1px solid var(--carbon);border-radius:3px;
+  z-index:300;pointer-events:none;will-change:transform,opacity;
+}
+
+::-webkit-scrollbar{width:12px;}
+::-webkit-scrollbar-track{background:var(--sky);}
+::-webkit-scrollbar-thumb{background:var(--carbon);border-radius:var(--r-pill);border:3px solid var(--sky);}
+
+@media(max-width:640px){
+  .nav-links{display:none;}
+  .ribbon{width:320px;height:120px;right:-120px;top:20px;}
+  .st-1,.st-2,.st-4{display:none;}
+  .toolbar{padding:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="marquee">
+  <span>ТМБ АФИША ✦ СОБЫТИЯ ДЛЯ СТУДЕНТОВ ✦ КОНЦЕРТЫ ✦ ФЕСТИВАЛИ ✦ ВСТРЕЧИ ✦ ТМБ АФИША ✦ СОБЫТИЯ ДЛЯ СТУДЕНТОВ ✦ КОНЦЕРТЫ ✦ ФЕСТИВАЛИ ✦ ВСТРЕЧИ ✦ </span>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo"><span class="logo-mark">Т</span> ТМБ·Афиша</a>
+    <nav class="nav-links">
+      <a href="#events">События</a>
+      <a href="#game">Игра</a>
+      <a href="#wheel">Колесо</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#signup">Подписка</a>
+    </nav>
+    <button class="cta-top" onclick="scrollToFavs()">
+      Избранное <span class="fav-count" id="favCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="ribbon" id="ribbon"></div>
+  <div class="sticker st-1" data-base="-12">🚀</div>
+  <div class="sticker st-2" data-base="14">🪙</div>
+  <div class="sticker st-3" data-base="8">✅</div>
+  <div class="sticker st-4" data-base="-20">👛</div>
+  <div class="hero-inner">
+    <h1 class="hero-display">АФИША<br><span class="line2">ТМБ</span></h1>
+    <p class="hero-tag">Куда пойти студенту в Тамбове? Концерты, фестивали и встречи — в одном месте. Стикер-бук, а не скучный список.</p>
+    <div class="hero-actions">
+      <a href="#events" class="btn btn-fill">Смотреть события</a>
+      <a href="#game" class="btn btn-ghost">🎮 Играть</a>
+      <a href="#wheel" class="btn btn-ghost">🎡 Колесо</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white" id="events">
+  <div class="band-inner">
+    <div class="section-head">
+      <h2 class="section-title">Ближайшие<br>события</h2>
+      <p class="section-sub">Каждую неделю — новая подборка. Покупай билет, оставляй заявку или просто приходи.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/>
+        </svg>
+        <input type="text" id="search" placeholder="Поиск по названию или месту…">
+      </div>
+      <button class="filter-pill active" data-cat="all">Все</button>
+      <button class="filter-pill" data-cat="Концерт">Концерт</button>
+      <button class="filter-pill" data-cat="Фестиваль">Фестиваль</button>
+      <button class="filter-pill" data-cat="Встреча">Встреча</button>
+      <button class="filter-pill" data-cat="fav">♥ Избранное</button>
+    </div>
+
+    <div class="events" id="eventsGrid">
+
+      <article class="card c-blue" data-cat="Концерт" data-title="папин олимпос h2o arthall">
+        <button class="fav-btn" aria-label="В избранное">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg>
+        </button>
+        <div class="card-top"><span class="date-pill">10 дек • 19:00</span><span class="tag-pill">Концерт</span></div>
+        <h3 class="card-title">Папин<br>Олимпос</h3>
+        <div class="card-meta">H2O ArtHall</div>
+        <p class="card-desc">Большой сольный концерт в Тамбове. Живой звук и любимые треки.</p>
+        <div class="card-actions">
+          <button class="btn btn-fill" onclick="openModal('Папин Олимпос')">Купить билет</button>
+          <a href="#" class="btn btn-ghost">Подробнее</a>
+        </div>
+      </article>
+
+      <article class="card c-mint" data-cat="Фестиваль" data-title="метелица 2026 дворец спорта кристалл">
+        <button class="fav-btn" aria-label="В избранное">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg>
+        </button>
+        <div class="card-top"><span class="date-pill">21 дек • 18:00</span><span class="tag-pill">Фестиваль</span></div>
+        <h3 class="card-title">Метелица<br>2026</h3>
+        <div class="card-meta">Дворец спорта «Кристалл»</div>
+        <p class="card-desc">Ежегодный новогодний молодёжный карнавал. Спорт, творчество и розыгрыши.</p>
+        <div class="card-actions">
+          <button class="btn btn-fill" onclick="openModal('Метелица 2026')">Заявка</button>
+          <a href="#" class="btn btn-ghost">Подробнее</a>
+        </div>
+      </article>
+
+      <article class="card c-lav" data-cat="Концерт" data-title="whole lotta swag h2o arthall">
+        <button class="fav-btn" aria-label="В избранное">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg>
+        </button>
+        <div class="card-top"><span class="date-pill">12 дек • 20:00</span><span class="tag-pill">Концерт</span></div>
+        <h3 class="card-title">Whole<br>Lotta Swag</h3>
+        <div class="card-meta">H2O ArtHall</div>
+        <p class="card-desc">Презентация альбома «First Day in Therapy» и главные хиты.</p>
+        <div class="card-actions">
+          <button class="btn btn-fill" onclick="openModal('Whole Lotta Swag')">Купить билет</button>
+          <a href="#" class="btn btn-ghost">Подробнее</a>
+        </div>
+      </article>
+
+      <article class="card c-ember" data-cat="Встреча" data-title="клуб сказочников пушкинская библиотека">
+        <button class="fav-btn" aria-label="В избранное">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg>
+        </button>
+        <div class="card-top"><span class="date-pill">Каждую сб • 14:00</span><span class="tag-pill">Встреча</span></div>
+        <h3 class="card-title">Клуб<br>Сказочников</h3>
+        <div class="card-meta">Пушкинская библиотека</div>
+        <p class="card-desc">Два часа тихого письма в компании других студентов. Приходи и пиши свою историю.</p>
+        <div class="card-actions">
+          <button class="btn btn-ghost" onclick="openModal('Клуб Сказочников')">Регистрация</button>
+          <a href="#" class="btn btn-ghost">Подробнее</a>
+        </div>
+      </article>
+
+    </div>
+    <p id="emptyState" style="display:none;text-align:center;padding:40px;font-family:var(--font-display);font-weight:800;font-size:32px;text-transform:uppercase;">Ничего не найдено 😢</p>
+  </div>
+</section>
+
+<!-- Игра -->
+<section class="band band-sky" id="game">
+  <div class="band-inner">
+    <div class="section-head">
+      <h2 class="section-title">Угадай<br>событие</h2>
+      <p class="section-sub">Проверь, насколько хорошо ты знаешь афишу Тамбова. 5 вопросов — и ты в теме!</p>
+    </div>
+
+    <div class="game-box" id="gameBox">
+      <div class="game-start" id="gameStart">
+        <div class="game-emoji-big">🎯</div>
+        <h3 class="game-title">Готов проверить?</h3>
+        <p class="game-desc">Угадай событие по эмодзи-подсказке. За каждый правильный ответ — 1 балл.</p>
+        <button class="btn btn-fill" onclick="startGame()">Начать игру</button>
+      </div>
+
+      <div class="game-question" id="gameQuestion" style="display:none;">
+        <div class="game-progress">
+          <div class="game-progress-bar" id="progressBar"></div>
+        </div>
+        <div class="game-counter" id="gameCounter">Вопрос 1 / 5</div>
+        <div class="game-emoji" id="gameEmoji">🎸</div>
+        <h3 class="game-q-title" id="gameQTitle">Что за событие?</h3>
+        <div class="game-options" id="gameOptions"></div>
+      </div>
+
+      <div class="game-result" id="gameResult" style="display:none;">
+        <div class="game-emoji-big" id="resultEmoji">🏆</div>
+        <h3 class="game-title" id="resultTitle">Отлично!</h3>
+        <p class="game-desc" id="resultDesc">Ты знаешь афишу на 5 из 5!</p>
+        <div class="game-score" id="gameScore">5 / 5</div>
+        <button class="btn btn-fill" onclick="startGame()">Играть снова</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Колесо удачи -->
+<section class="band band-white" id="wheel">
+  <div class="band-inner">
+    <div class="section-head">
+      <h2 class="section-title">Колесо<br>удачи</h2>
+      <p class="section-sub">Крути колесо и получай бонусы на события. Один спин в день — не упусти!</p>
+    </div>
+
+    <div class="wheel-wrap">
+      <div class="wheel-stage">
+        <div class="wheel-pointer">▼</div>
+        <div class="wheel" id="wheel">
+          <div class="wheel-sector" style="--i:0;--color:var(--blue);" data-emoji="🎸"></div>
+          <div class="wheel-sector" style="--i:1;--color:var(--mint);" data-emoji="🎪"></div>
+          <div class="wheel-sector" style="--i:2;--color:var(--lavender);" data-emoji="✍️"></div>
+          <div class="wheel-sector" style="--i:3;--color:var(--sun);" data-emoji="🎤"></div>
+          <div class="wheel-sector" style="--i:4;--color:var(--ember);" data-emoji="📚"></div>
+          <div class="wheel-sector" style="--i:5;--color:var(--violet);" data-emoji="🎁"></div>
+        </div>
+        <div class="wheel-center">ТМБ</div>
+      </div>
+      <div class="wheel-panel">
+        <button class="btn btn-fill" id="spinBtn" onclick="spinWheel()">Крутить колесо</button>
+        <p class="wheel-status" id="wheelStatus">У тебя есть 1 бесплатный спин</p>
+        <div class="wheel-prize" id="wheelPrize" style="display:none;">
+          <div class="wheel-prize-emoji" id="prizeEmoji">🎁</div>
+          <div class="wheel-prize-text" id="prizeText">Скидка 15% на билет</div>
+          <button class="btn btn-ghost" onclick="claimPrize()">Забрать приз</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-sky" id="signup">
+  <div class="band-inner">
+    <div class="signup">
+      <div>
+        <h2>Не<br>пропускай</h2>
+        <p>Оставь почту — пришлём подборку лучших событий на следующую неделю. Без спама.</p>
+        <div class="sub-count" id="subCount">Уже подписались: 1 247 студентов</div>
+      </div>
+      <form class="signup-form" id="subForm">
+        <input type="email" placeholder="Твой email" required>
+        <button type="submit" class="btn btn-fill">Подписаться</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band band-gray" id="reviews">
+  <div class="band-inner">
+    <div class="section-head">
+      <h2 class="section-title">Что говорят<br>студенты</h2>
+      <p class="section-sub">Реальные отзывы тех, кто уже нашёл своё событие через ТМБ Афишу.</p>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <p class="review-text">«Наконец-то афиша, где не нужно продираться через рекламу. Просто и по делу.»</p>
+        <div class="review-author">— Алексей, 2 курс ТГУ</div>
+      </div>
+      <div class="review">
+        <p class="review-text">«Узнала про "Метелицу" отсюда и успела подать заявку. Очень удобно!»</p>
+        <div class="review-author">— Марина, 3 курс ТГТУ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 ТМБ Афиша ✦ Сделано студентами для студентов</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="modalTitle">Купить билет</h3>
+    <p>Это демо-версия. Здесь могла быть форма оплаты или заявки на событие.</p>
+    <button class="btn btn-fill" onclick="closeModal()">Понятно</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<button class="to-top" id="toTop" aria-label="Наверх">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* ========== 1. МОДАЛКА ========== */
+const overlay = document.getElementById('overlay');
+const modalTitle = document.getElementById('modalTitle');
+function openModal(name){ modalTitle.textContent = name; overlay.classList.add('active'); }
+function closeModal(){ overlay.classList.remove('active'); }
+overlay.addEventListener('click', e => { if(e.target===overlay) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+/* ========== 2. ТОСТ ========== */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg){
+  clearTimeout(toastTimer);
+  toast.textContent = msg;
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+/* ========== 3. ИЗБРАННОЕ ========== */
+const FAV_KEY = 'tmb_favs';
+let favs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+const favCountEl = document.getElementById('favCount');
+const cards = [...document.querySelectorAll('.card')];
+
+function updateFavCount(){
+  favCountEl.textContent = favs.length;
+  favCountEl.style.display = favs.length ? 'inline-grid' : 'none';
+}
+function saveFavs(){ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }
+
+cards.forEach(card => {
+  const btn = card.querySelector('.fav-btn');
+  const title = card.dataset.title;
+  if(favs.includes(title)) btn.classList.add('active');
+  btn.addEventListener('click', () => {
+    const isFav = favs.includes(title);
+    if(isFav){ favs = favs.filter(f => f !== title); btn.classList.remove('active'); showToast('Убрано из избранного'); }
+    else { favs.push(title); btn.classList.add('active'); showToast('Добавлено в избранное ♥'); }
+    saveFavs(); updateFavCount();
+    if(activeFilter === 'fav') applyFilters();
+  });
+});
+updateFavCount();
+
+/* ========== 4. ПОИСК + ФИЛЬТРЫ ========== */
+const searchInput = document.getElementById('search');
+const filterBtns = [...document.querySelectorAll('.filter-pill')];
+const emptyState = document.getElementById('emptyState');
+let activeFilter = 'all';
+
+function applyFilters(){
+  const q = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const matchesSearch = !q || card.dataset.title.includes(q);
+    let matchesFilter = true;
+    if(activeFilter === 'fav') matchesFilter = favs.includes(card.dataset.title);
+    else if(activeFilter !== 'all') matchesFilter = card.dataset.cat === activeFilter;
+    const show = matchesSearch && matchesFilter;
+    card.classList.toggle('hidden', !show);
+    if(show) visible++;
+  });
+  emptyState.style.display = visible ? 'none' : 'block';
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.cat;
+    applyFilters();
+  });
+});
+searchInput.addEventListener('input', applyFilters);
+
+/* ========== 5. ПАРАЛЛАКС ЛЕНТЫ ========== */
+const ribbon = document.getElementById('ribbon');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if(y < 900) ribbon.style.transform = `rotate(-18deg) translateY(${y * 0.15}px)`;
+}, { passive: true });
+
+/* ========== 6. DRAG-TO-ROTATE СТИКЕРЫ ========== */
+const stickers = [...document.querySelectorAll('.sticker')];
+stickers.forEach(st => {
+  let baseAngle = parseFloat(st.dataset.base) || 0;
+  st.style.transform = `rotate(${baseAngle}deg)`;
+  let startAngle = baseAngle, startX = 0, startY = 0, dragging = false;
+
+  function onDown(e){
+    dragging = true;
+    st.classList.add('dragging');
+    const p = e.touches ? e.touches[0] : e;
+    startX = p.clientX; startY = p.clientY;
+    startAngle = baseAngle;
+    st.setPointerCapture?.(e.pointerId);
+  }
+  function onMove(e){
+    if(!dragging) return;
+    const p = e.touches ? e.touches[0] : e;
+    const dx = p.clientX - startX;
+    const dy = p.clientY - startY;
+    const angle = startAngle + dx * 0.5;
+    st.style.transform = `rotate(${angle}deg) translate(${dx*0.15}px, ${dy*0.15}px)`;
+    if(e.cancelable) e.preventDefault();
+  }
+  function onUp(){
+    if(!dragging) return;
+    dragging = false;
+    st.classList.remove('dragging');
+    const match = st.style.transform.match(/rotate\(([-\d.]+)deg\)/);
+    if(match) baseAngle = parseFloat(match[1]);
+    st.dataset.base = baseAngle;
+    st.style.transform = `rotate(${baseAngle}deg)`;
+  }
+  st.addEventListener('pointerdown', onDown);
+  st.addEventListener('pointermove', onMove);
+  st.addEventListener('pointerup', onUp);
+  st.addEventListener('pointercancel', onUp);
+  st.addEventListener('touchstart', onDown, { passive: true });
+  st.addEventListener('touchmove', onMove, { passive: false });
+  st.addEventListener('touchend', onUp);
+});
+
+/* ========== 7. ПОДПИСКА ========== */
+const subCountEl = document.getElementById('subCount');
+let subCount = 1247;
+function renderSubCount(){
+  subCountEl.textContent = `Уже подписались: ${subCount.toLocaleString('ru-RU')} студентов`;
+}
+renderSubCount();
+
+document.getElementById('subForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  subCount++;
+  renderSubCount();
+  showToast('Спасибо! Ты подписан на афишу ✦');
+  fireConfetti(this.querySelector('button'));
+  this.reset();
+});
+
+/* ========== 8. КОНФЕТТИ ========== */
+function fireConfetti(originEl){
+  const colors = ['#4da2ff','#55db9c','#e9ccff','#fb4903','#ffd731','#5c4ade'];
+  const rect = originEl.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  for(let i = 0; i < 40; i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.left = cx + 'px';
+    el.style.top = cy + 'px';
+    document.body.appendChild(el);
+
+    const angle = Math.random() * Math.PI * 2;
+    const velocity = 4 + Math.random() * 8;
+    let vx = Math.cos(angle) * velocity;
+    let vy = Math.sin(angle) * velocity - 5;
+    const rotSpeed = (Math.random() - 0.5) * 30;
+    let x = 0, y = 0, rot = 0, opacity = 1;
+
+    function animate(){
+      vx *= 0.97;
+      vy += 0.4;
+      x += vx;
+      y += vy;
+      rot += rotSpeed;
+      opacity -= 0.012;
+      el.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+      el.style.opacity = opacity;
+      if(opacity > 0) requestAnimationFrame(animate);
+      else el.remove();
+    }
+    requestAnimationFrame(animate);
+  }
+}
+
+/* ========== 9. КНОПКА НАВЕРХ ========== */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  toTop.classList.toggle('show', window.scrollY > 600);
+}, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ========== 10. ПЕРЕХОД К ИЗБРАННОМУ ========== */
+function scrollToFavs(){
+  document.getElementById('events').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    const favBtn = filterBtns.find(b => b.dataset.cat === 'fav');
+    favBtn.classList.add('active');
+    activeFilter = 'fav';
+    applyFilters();
+    if(!favs.length) showToast('Пока нет избранных событий');
+  }, 400);
+}
+
+/* ========== 11. ЛОГО-КЛИК ========== */
+document.querySelector('.logo').addEventListener('click', e => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ========== 12. ИГРА «УГАДАЙ СОБЫТИЕ» ========== */
+const quizData = [
+  { emoji:'🎸', question:'Какой концерт пройдёт в H2O ArtHall 10 декабря?', options:['Папин Олимпос','Whole Lotta Swag','Метелица 2026','Клуб Сказочников'], correct:0 },
+  { emoji:'🎪', question:'Где пройдёт фестиваль «Метелица 2026»?', options:['Пушкинская библиотека','H2O ArtHall','Дворец спорта «Кристалл»','ТГУ'], correct:2 },
+  { emoji:'✍️', question:'Что происходит в «Клубе Сказочников» каждую субботу?', options:['Концерты','Тихое письмо','Танцы','Лекции'], correct:1 },
+  { emoji:'🎤', question:'Кто презентует альбом «First Day in Therapy» 12 декабря?', options:['Папин Олимпос','Метелица','Whole Lotta Swag','Клуб Сказочников'], correct:2 },
+  { emoji:'📚', question:'В какой библиотеке собирается «Клуб Сказочников»?', options:['Пушкинская','Лермонтовская','Гоголевская','Тургеневская'], correct:0 }
+];
+
+let currentQ = 0;
+let score = 0;
+let gameActive = false;
+
+const gameStart = document.getElementById('gameStart');
+const gameQuestion = document.getElementById('gameQuestion');
+const gameResult = document.getElementById('gameResult');
+const gameEmoji = document.getElementById('gameEmoji');
+const gameQTitle = document.getElementById('gameQTitle');
+const gameOptions = document.getElementById('gameOptions');
+const gameCounter = document.getElementById('gameCounter');
+const progressBar = document.getElementById('progressBar');
+const resultEmoji = document.getElementById('resultEmoji');
+const resultTitle = document.getElementById('resultTitle');
+const resultDesc = document.getElementById('resultDesc');
+const gameScore = document.getElementById('gameScore');
+
+function startGame(){
+  currentQ = 0;
+  score = 0;
+  gameActive = true;
+  gameStart.style.display = 'none';
+  gameResult.style.display = 'none';
+  gameQuestion.style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = quizData[currentQ];
+  gameEmoji.textContent = q.emoji;
+  gameQTitle.textContent = q.question;
+  gameCounter.textContent = `Вопрос ${currentQ + 1} / ${quizData.length}`;
+  progressBar.style.width = `${(currentQ / quizData.length) * 100}%`;
+  gameOptions.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'game-opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectAnswer(i, btn));
+    gameOptions.appendChild(btn);
+  });
+}
+
+function selectAnswer(index, btn){
+  if(!gameActive) return;
+  gameActive = false;
+
+  const q = quizData[currentQ];
+  const allBtns = [...gameOptions.querySelectorAll('.game-opt')];
+  allBtns.forEach(b => b.disabled = true);
+
+  if(index === q.correct){
+    btn.classList.add('correct');
+    score++;
+    showToast('Правильно! +1 балл ✦');
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.correct].classList.add('correct');
+    showToast('Не угадал 😢');
+  }
+
+  progressBar.style.width = `${((currentQ + 1) / quizData.length) * 100}%`;
+
+  setTimeout(() => {
+    currentQ++;
+    if(currentQ < quizData.length){
+      gameActive = true;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 1400);
+}
+
+function showResult(){
+  gameQuestion.style.display = 'none';
+  gameResult.style.display = 'block';
+
+  const total = quizData.length;
+  gameScore.textContent = `${score} / ${total}`;
+
+  if(score === total){
+    resultEmoji.textContent = '🏆';
+    resultTitle.textContent = 'Идеально!';
+    resultDesc.textContent = 'Ты знаешь афишу Тамбова наизусть. Респект!';
+    fireConfetti(gameScore);
+  } else if(score >= 3){
+    resultEmoji.textContent = '🎉';
+    resultTitle.textContent = 'Хороший результат!';
+    resultDesc.textContent = `Ты ответил правильно на ${score} из ${total}. Есть куда расти!`;
+  } else {
+    resultEmoji.textContent = '📖';
+    resultTitle.textContent = 'Стоит подтянуть';
+    resultDesc.textContent = `Только ${score} из ${total}. Загляни в афишу — там много интересного!`;
+  }
+}
+
+/* ========== 13. КОЛЕСО УДАЧИ ========== */
+const WHEEL_KEY = 'tmb_wheel_last';
+const wheel = document.getElementById('wheel');
+const spinBtn = document.getElementById('spinBtn');
+const wheelStatus = document.getElementById('wheelStatus');
+const wheelPrize = document.getElementById('wheelPrize');
+const prizeEmoji = document.getElementById('prizeEmoji');
+const prizeText = document.getElementById('prizeText');
+
+const prizes = [
+  { emoji:'🎸', text:'Скидка 15% на концерт Папин Олимпос' },
+  { emoji:'🎪', text:'Бесплатный вход на Метелицу 2026' },
+  { emoji:'✍️', text:'Мерч Клуба Сказочников' },
+  { emoji:'🎤', text:'Скидка 20% на Whole Lotta Swag' },
+  { emoji:'📚', text:'Книга в подарок от Пушкинской' },
+  { emoji:'🎁', text:'Случайный стикер-пак ТМБ' }
+];
+
+let spinning = false;
+let currentRotation = 0;
+
+function getTodayKey(){
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+function canSpin(){
+  return localStorage.getItem(WHEEL_KEY) !== getTodayKey();
+}
+
+function updateWheelStatus(){
+  if(canSpin()){
+    spinBtn.style.display = 'inline-flex';
+    spinBtn.textContent = 'Крутить колесо';
+    wheelStatus.textContent = 'У тебя есть 1 бесплатный спин';
+  } else {
+    spinBtn.style.display = 'none';
+    wheelStatus.textContent = 'Приходи завтра за новым спином ✦';
+  }
+}
+
+function spinWheel(){
+  if(spinning || !canSpin()) return;
+  spinning = true;
+  spinBtn.classList.add('spinning');
+  spinBtn.textContent = 'Крутится…';
+  wheelStatus.textContent = 'Удача решает…';
+  wheelPrize.style.display = 'none';
+
+  const winIndex = Math.floor(Math.random() * prizes.length);
+  const sectorAngle = 360 / prizes.length;
+  const targetAngle = 360 - (winIndex * sectorAngle + sectorAngle / 2);
+  const fullSpins = 5 + Math.floor(Math.random() * 3);
+  currentRotation += fullSpins * 360 + targetAngle - (currentRotation % 360);
+
+  wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+  setTimeout(() => {
+    spinning = false;
+    spinBtn.classList.remove('spinning');
+    localStorage.setItem(WHEEL_KEY, getTodayKey());
+    updateWheelStatus();
+
+    const prize = prizes[winIndex];
+    prizeEmoji.textContent = prize.emoji;
+    prizeText.textContent = prize.text;
+    wheelPrize.style.display = 'block';
+    showToast('Поздравляем! Ты выиграл приз 🎉');
+    fireConfetti(wheelPrize);
+  }, 4200);
+}
+
+function claimPrize(){
+  showToast('Приз сохранён! Покажи скриншот на входе ✦');
+  wheelPrize.style.display = 'none';
+}
+
+updateWheelStatus();
+</script>
+</body>
+</html>
